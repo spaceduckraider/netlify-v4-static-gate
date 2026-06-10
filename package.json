@@ -1,0 +1,23 @@
+{
+  "name": "jamauth-netlify-v4-static-gate",
+  "version": "1.0.0",
+  "description": "JamAuth Netlify starter with magic-link login and server-side protected content",
+  "scripts": {
+    "dev": "netlify dev",
+    "build": "echo 'No build step required for static site'",
+    "deploy": "netlify deploy --prod"
+  },
+  "keywords": [
+    "jamauth",
+    "netlify",
+    "authentication",
+    "passwordless",
+    "pkce",
+    "static-site"
+  ],
+  "author": "JamAuth",
+  "license": "MIT",
+  "devDependencies": {
+    "netlify-cli": "^17.0.0"
+  }
+}

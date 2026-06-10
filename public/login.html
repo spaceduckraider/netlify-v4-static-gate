@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log in with JamAuth</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Log in with JamAuth</h1>
+      <p class="subtitle">Enter your email to receive a magic link.</p>
+    </header>
+
+    <main>
+      <div class="card">
+        <div id="jamauth-gate"></div>
+        <p class="help-text">
+          After you click the magic link, JamAuth redirects back to
+          <code>/.netlify/functions/jamauth-callback</code> and this site creates
+          a first-party session cookie.
+        </p>
+      </div>
+
+      <div class="info-box">
+        <p><strong>Next:</strong> after login, open the server-checked protected page.</p>
+        <a href="/.netlify/functions/protected-page" class="button">Open protected page</a>
+      </div>
+    </main>
+
+    <footer>
+      <p><a href="/">Back to starter home</a></p>
+    </footer>
+  </div>
+
+  <script>
+    (function() {
+      const gateEl = document.getElementById('jamauth-gate');
+
+      gateEl.innerHTML = '<p class="loading">Loading login...</p>';
+
+      fetch('/.netlify/functions/jamauth-config')
+        .then(res => {
+          if (!res.ok) {
+            return res.json().then(data => {
+              throw new Error(data.error || 'config_fetch_failed');
+            });
+          }
+          return res.json();
+        })
+        .then(config => {
+          const script = document.createElement('script');
+          script.src = config.widget_src || 'https://app.jamauth.com/jamauth.js';
+          script.dataset.host = config.host;
+          script.dataset.clientId = config.client_id;
+          script.dataset.sessionEndpoint = config.session_endpoint;
+          script.dataset.callbackPath = config.callback_path;
+          script.dataset.target = '#jamauth-gate';
+          document.head.appendChild(script);
+        })
+        .catch(err => {
+          console.error('[JamAuth] Configuration error:', err.message);
+
+          gateEl.innerHTML = `
+            <div class="error-box">
+              <h3>Configuration error</h3>
+              <p>Set <code>JAMAUTH_HOST</code> and <code>JAMAUTH_CLIENT_ID</code> in Netlify environment variables, then redeploy.</p>
+            </div>
+          `;
+        });
+    })();
+  </script>
+</body>
+</html>

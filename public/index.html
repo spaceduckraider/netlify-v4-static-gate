@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JamAuth v4 Netlify Starter</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>JamAuth Netlify Starter</h1>
+      <p class="subtitle">Magic-link login plus server-side protected content.</p>
+    </header>
+
+    <main>
+      <div class="card">
+        <h2>Protect a Netlify static site with JamAuth</h2>
+        <p>This starter demonstrates the recommended first path:</p>
+        <ul>
+          <li><strong>Login</strong> proves who the user is</li>
+          <li><strong>Enforcement</strong> checks whether that user is allowed in</li>
+          <li><strong>Netlify Functions</strong> return protected HTML only after a server-side check</li>
+          <li><strong>First-party cookies</strong> keep the session on your domain</li>
+        </ul>
+        
+        <a href="/login.html" class="button">Start login</a>
+        <a href="/.netlify/functions/protected-page" class="button secondary">Open protected page</a>
+      </div>
+
+      <div class="card">
+        <h3>How it works</h3>
+        <ol>
+          <li>User logs in at <code>/login.html</code></li>
+          <li>JamAuth redirects to <code>/.netlify/functions/jamauth-callback</code></li>
+          <li>The callback sets a first-party HttpOnly session cookie</li>
+          <li><code>protected-page</code> checks the session with JamAuth before returning HTML</li>
+        </ol>
+      </div>
+
+      <div class="info-box">
+        <p><strong>What's included:</strong></p>
+        <ul>
+          <li><code>/login.html</code> - Magic-link login page</li>
+          <li><code>/protected.html</code> - Client-side UX demo page</li>
+          <li><code>/netlify/functions/jamauth-config.js</code> - Public config endpoint</li>
+          <li><code>/netlify/functions/jamauth-callback.js</code> - Completes login and sets the session cookie</li>
+          <li><code>/netlify/functions/jamauth-session.js</code> - JSON session-status endpoint for client-side UX</li>
+          <li><code>/netlify/functions/protected-page.js</code> - Server-side protected content route</li>
+        </ul>
+      </div>
+    </main>
+
+    <footer>
+      <p>
+        Learn more: <a href="https://docs.jamauth.com" target="_blank">JamAuth Documentation</a>
+      </p>
+    </footer>
+  </div>
+</body>
+</html>
