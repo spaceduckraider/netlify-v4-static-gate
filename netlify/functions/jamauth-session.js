@@ -11,7 +11,7 @@
  * 
  * 1. Place in: netlify/functions/jamauth-session.js
  * 2. Set environment variables in Netlify dashboard:
- *    - JAMAUTH_HOST (default: https://app.jamauth.com)
+ *    - JAMAUTH_HOST (default: https://api.jamauth.com)
  *    - JAMAUTH_CLIENT_ID (your client ID)
  * 
  * 3. Widget will call: /.netlify/functions/jamauth-session
@@ -32,7 +32,7 @@ exports.handler = async (event) => {
     };
   }
 
-  const JAMAUTH_HOST = process.env.JAMAUTH_HOST || 'https://app.jamauth.com';
+  const JAMAUTH_HOST = process.env.JAMAUTH_HOST || 'https://api.jamauth.com';
   
   // Get cookie header (case-insensitive)
   const cookieHeader = event.headers.cookie || event.headers.Cookie;

@@ -5,7 +5,7 @@
  * the first-party JamAuth session with JamAuth before returning protected HTML.
  */
 
-const JAMAUTH_HOST = process.env.JAMAUTH_HOST || 'https://app.jamauth.com';
+const JAMAUTH_HOST = process.env.JAMAUTH_HOST || 'https://api.jamauth.com';
 const COOKIE_NAME = process.env.JAMAUTH_COOKIE_NAME || '__Host-jam_session';
 
 exports.handler = async (event) => {
@@ -20,7 +20,7 @@ exports.handler = async (event) => {
   const sessionCookie = getCookie(cookieHeader, COOKIE_NAME);
 
   if (!sessionCookie) {
-    return redirect('/login.html');
+    return redirect('/login.html?next=%2Fprotected');
   }
 
   let validation;
@@ -35,25 +35,39 @@ exports.handler = async (event) => {
   }
 
   if (validation.statusCode === 401) {
-    return redirect('/login.html');
+    return redirect('/login.html?next=%2Fprotected');
   }
 
   if (!validation.allowed) {
     return html(403, 'Access denied', `
-      <p>You are logged in, but the current JamAuth access rule does not allow this page.</p>
-      <p>If you are testing the private beta allowlist, add this email in JamAuth and try again.</p>
+      <p>You're signed in, but this email does not have access to this site yet.</p>
+      <p>The site owner may need to approve your email, allow all signed-in users, connect Stripe, or configure a custom access rule.</p>
       <p><a class="button" href="/login.html">Back to login</a></p>
     `);
   }
 
-  return html(200, 'Protected page loaded', `
-    <p>This HTML was returned by a Netlify Function after JamAuth checked the session.</p>
+  return html(200, 'Login works ✅', `
+    <p>You just proved:</p>
+    <ul>
+      <li>Your JamAuth client ID is configured.</li>
+      <li>Your callback URL works.</li>
+      <li>Magic-link login works.</li>
+      <li>This Netlify Function can protect content.</li>
+    </ul>
     <div class="success-box">
-      <h2>Access allowed</h2>
-      <p><strong>Email:</strong> ${escapeHtml(validation.email || 'unknown')}</p>
-      <p><strong>Tenant:</strong> ${escapeHtml(validation.clientId || 'unknown')}</p>
+      <h2>Current access mode</h2>
+      <p>This starter begins in login-only/test mode so you can confirm the wiring.</p>
+      <p><strong>Signed in as:</strong> ${escapeHtml(validation.email || 'unknown')}</p>
     </div>
-    <p>Server-side checks protect the content. JavaScript can still improve the experience around it.</p>
+    <h2>Next step</h2>
+    <p>Choose who gets access:</p>
+    <ul>
+      <li>Anyone who logs in</li>
+      <li>Approved emails</li>
+      <li>Stripe customers</li>
+      <li>Custom access</li>
+    </ul>
+    <p>To protect real content, replace this demo HTML with your private page content.</p>
     <p><a class="button" href="/">Back to home</a></p>
   `);
 };
@@ -146,6 +160,8 @@ function html(statusCode, title, body) {
       box-shadow: 0 2px 8px rgba(0,0,0,0.05);
     }
     h1, h2 { color: #111; }
+    ul { padding-left: 1.25rem; }
+    li { margin-bottom: 0.4rem; }
     .button {
       display: inline-block;
       margin-top: 1rem;

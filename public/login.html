@@ -25,7 +25,7 @@
 
       <div class="info-box">
         <p><strong>Next:</strong> after login, open the server-checked protected page.</p>
-        <a href="/.netlify/functions/protected-page" class="button">Open protected page</a>
+        <a href="/protected" class="button">Open protected page</a>
       </div>
     </main>
 
@@ -37,6 +37,9 @@
   <script>
     (function() {
       const gateEl = document.getElementById('jamauth-gate');
+      const params = new URLSearchParams(window.location.search);
+      const next = params.get('next') || '/protected';
+      const safeNext = next.startsWith('/') && !next.startsWith('//') ? next : '/protected';
 
       gateEl.innerHTML = '<p class="loading">Loading login...</p>';
 
@@ -51,11 +54,12 @@
         })
         .then(config => {
           const script = document.createElement('script');
-          script.src = config.widget_src || 'https://app.jamauth.com/jamauth.js';
+          script.src = config.widget_src || 'https://api.jamauth.com/jamauth.js';
           script.dataset.host = config.host;
           script.dataset.clientId = config.client_id;
           script.dataset.sessionEndpoint = config.session_endpoint;
           script.dataset.callbackPath = config.callback_path;
+          script.dataset.redirect = window.location.origin + safeNext;
           script.dataset.target = '#jamauth-gate';
           document.head.appendChild(script);
         })

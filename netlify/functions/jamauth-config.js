@@ -62,7 +62,7 @@ exports.handler = async (event) => {
       client_id: clientId,
       session_endpoint: '/.netlify/functions/jamauth-session',
       callback_path: '/.netlify/functions/jamauth-callback',
-      widget_src: 'https://app.jamauth.com/jamauth.js'
+      widget_src: 'https://api.jamauth.com/jamauth.js'
     })
   };
 };

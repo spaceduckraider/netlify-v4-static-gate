@@ -9,7 +9,7 @@
  * 5. Redirects user to the server-protected page
  * 
  * Environment Variables:
- * - JAMAUTH_HOST: Your JamAuth instance URL (e.g., https://app.jamauth.com)
+ * - JAMAUTH_HOST: Your JamAuth instance URL (e.g., https://api.jamauth.com)
  * - JAMAUTH_CLIENT_ID: Your tenant client ID
  * - JAMAUTH_COOKIE_NAME: Session cookie name (optional, default: __Host-jam_session)
  * 
@@ -29,7 +29,7 @@ exports.handler = async (event) => {
     };
   }
 
-  const JAMAUTH_HOST = process.env.JAMAUTH_HOST || 'https://app.jamauth.com';
+  const JAMAUTH_HOST = process.env.JAMAUTH_HOST || 'https://api.jamauth.com';
   const JAMAUTH_CLIENT_ID = process.env.JAMAUTH_CLIENT_ID;
   const COOKIE_NAME = process.env.JAMAUTH_COOKIE_NAME || '__Host-jam_session';
 
@@ -120,7 +120,7 @@ exports.handler = async (event) => {
     ];
 
     // Redirect to the server-protected page unless the login flow supplied a next URL.
-    const redirectTo = params.redirect || params.next || '/.netlify/functions/protected-page';
+    const redirectTo = params.redirect || params.next || '/protected';
 
     return {
       statusCode: 302,

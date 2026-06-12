@@ -25,7 +25,7 @@
         </ul>
         
         <a href="/login.html" class="button">Start login</a>
-        <a href="/.netlify/functions/protected-page" class="button secondary">Open protected page</a>
+        <a href="/protected" class="button secondary">Open protected page</a>
       </div>
 
       <div class="card">
@@ -34,7 +34,7 @@
           <li>User logs in at <code>/login.html</code></li>
           <li>JamAuth redirects to <code>/.netlify/functions/jamauth-callback</code></li>
           <li>The callback sets a first-party HttpOnly session cookie</li>
-          <li><code>protected-page</code> checks the session with JamAuth before returning HTML</li>
+          <li><code>/protected</code> checks the session with JamAuth before returning HTML</li>
         </ol>
       </div>
 
@@ -42,11 +42,10 @@
         <p><strong>What's included:</strong></p>
         <ul>
           <li><code>/login.html</code> - Magic-link login page</li>
-          <li><code>/protected.html</code> - Client-side UX demo page</li>
           <li><code>/netlify/functions/jamauth-config.js</code> - Public config endpoint</li>
           <li><code>/netlify/functions/jamauth-callback.js</code> - Completes login and sets the session cookie</li>
           <li><code>/netlify/functions/jamauth-session.js</code> - JSON session-status endpoint for client-side UX</li>
-          <li><code>/netlify/functions/protected-page.js</code> - Server-side protected content route</li>
+          <li><code>/protected</code> - Server-side protected content route</li>
         </ul>
       </div>
     </main>
